@@ -57,6 +57,13 @@
       "when": 1793858191969,
       "tag": "0007_dealer_addon_per_player",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797546015225,
+      "tag": "0008_cloudy_lady_vermin",
+      "breakpoints": true
     }
   ]
 }

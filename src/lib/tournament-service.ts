@@ -127,6 +127,9 @@ export type CreateTournamentInput = {
   themeColor?: string | null;
   screenLayout?: string | null;
   logoUrl?: string | null;
+  // "Talking host" voice narration (level changes, breaks, winner). See the
+  // comment on the schema column.
+  narratorEnabled?: boolean;
   levels: LevelInput[];
   prizes: PrizeInputRow[];
 };
@@ -174,6 +177,7 @@ export async function createTournament(input: CreateTournamentInput) {
       feeAppliesToRebuyAddOn: !!input.feeAppliesToRebuyAddOn,
       themeColor: isThemeColorId(input.themeColor) ? input.themeColor : DEFAULT_THEME_COLOR,
       screenLayout: isScreenLayoutId(input.screenLayout) ? input.screenLayout : DEFAULT_SCREEN_LAYOUT,
+      narratorEnabled: !!input.narratorEnabled,
       status: "draft",
       currentLevelIndex: 0,
       adminToken,
@@ -501,6 +505,9 @@ export async function updateTournamentSettings(
   if (patch.logoUrl !== undefined) {
     assertValidLogoUrl(patch.logoUrl);
     updates.logoUrl = patch.logoUrl || null;
+  }
+  if (patch.narratorEnabled !== undefined) {
+    updates.narratorEnabled = !!patch.narratorEnabled;
   }
 
   // Validate levels and prizes before any write, so a rejected request

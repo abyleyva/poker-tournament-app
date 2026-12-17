@@ -16,6 +16,7 @@ import { PokerChipIcon } from "@/components/poker-chip-icon";
 import { chipColorLabel } from "@/lib/chip-colors";
 import { canMoveBreak, canToggleAddOnBreak, moveBreak, setAddOnBreak } from "@/lib/level-order";
 import { getEntryWindows } from "@/lib/entry-rules";
+import { useNarrator } from "@/lib/use-narrator";
 
 export default function AdminPage() {
   return (
@@ -77,6 +78,8 @@ function AdminPageInner() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data?.name]);
+
+  useNarrator(data);
 
   async function control(action: string, extra?: Record<string, unknown>) {
     const res = await fetch(`/api/tournaments/${id}/control`, {
@@ -1191,6 +1194,7 @@ function SettingsTab({ data, id, adminToken, setData }: any) {
     themeColor: (data.themeColor ?? "emerald") as ThemeColorId,
     screenLayout: (data.screenLayout ?? DEFAULT_SCREEN_LAYOUT) as ScreenLayoutId,
     logoUrl: (data.tournamentLogoUrl ?? null) as string | null,
+    narratorEnabled: data.narratorEnabled ?? false,
   });
   const [saved, setSaved] = useState(false);
   const locked = data.status !== "draft";
@@ -1457,6 +1461,18 @@ function SettingsTab({ data, id, adminToken, setData }: any) {
             );
           })}
         </div>
+      </div>
+
+      <div className="rounded-xl border border-neutral-800 p-4">
+        <label className="flex items-center gap-2 text-white text-sm font-medium">
+          <input
+            type="checkbox"
+            checked={form.narratorEnabled}
+            onChange={(e) => setForm({ ...form, narratorEnabled: e.target.checked })}
+          />
+          {t("settings_narrator_enable")}
+        </label>
+        <p className="mt-1 text-xs text-neutral-500">{t("settings_narrator_hint")}</p>
       </div>
 
       <div className="rounded-xl border border-neutral-800 p-4">

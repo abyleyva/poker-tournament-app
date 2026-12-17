@@ -77,6 +77,15 @@ export const tournaments = pgTable("tournaments", {
   // player invite screen alongside the app-wide logo (see appSettings).
   logoUrl: text("logo_url"),
 
+  // "Talking host": narrates milestones aloud using the browser's built-in
+  // speech synthesis (Web Speech API) — no external service, no audio
+  // backend. Narrates level/blind changes, break start/end, and the
+  // tournament winner; eliminations and the bubble are NOT narrated. Runs
+  // independently on the public display and the admin panel (see
+  // src/lib/use-narrator.ts). "false" by default — no surprise sound on
+  // existing tournaments.
+  narratorEnabled: boolean("narrator_enabled").notNull().default(false),
+
   adminToken: text("admin_token").notNull().unique(),
 
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

@@ -11,6 +11,7 @@ import { DEFAULT_SCREEN_LAYOUT, isScreenLayoutId } from "@/lib/screen-layout";
 import { EliminationCard, type EliminationEvent } from "@/components/elimination-card";
 import { WinnerCelebration } from "@/components/winner-celebration";
 import { BubbleBanner } from "@/components/bubble-banner";
+import { useNarrator } from "@/lib/use-narrator";
 
 function useLiveCountdown(remainingSeconds: number, isRunning: boolean) {
   const [display, setDisplay] = useState(remainingSeconds);
@@ -108,6 +109,7 @@ export default function DisplayPage() {
   const display = useLiveCountdown(data?.remainingSeconds ?? 0, isRunning);
   const { current: eliminationEvent, dismiss: dismissElimination } = useEliminationQueue(data);
   const [winnerDismissed, setWinnerDismissed] = useState(false);
+  useNarrator(data);
 
   if (loading && !data)
     return <div className="min-h-screen flex items-center justify-center text-neutral-400 text-xl">{t("common_loading")}</div>;

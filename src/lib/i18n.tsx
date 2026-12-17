@@ -224,6 +224,17 @@ const dictionaries = {
     settings_dealer_addon_price: "Costo del dealer add-on",
     settings_dealer_addon_stack: "Fichas que da el dealer add-on",
 
+    settings_narrator_enable: "Activar narrador por voz",
+    settings_narrator_hint: "Usa la voz integrada del navegador para anunciar los cambios de nivel y ciegas, el inicio y fin de los descansos, y el ganador del torneo. Suena en la pantalla pública y en este panel de administrador. No narra eliminaciones ni la burbuja. Requiere que el navegador soporte síntesis de voz.",
+
+    narrator_level: "Nivel {{n}}. Ciegas {{sb}} y {{bb}}.",
+    narrator_level_with_ante: "Nivel {{n}}. Ciegas {{sb}} y {{bb}}, ante {{ante}}.",
+    narrator_break_start: "Comienza el descanso: {{label}}, {{minutes}} minutos.",
+    narrator_break_end_level: "El descanso terminó. Nivel {{n}}. Ciegas {{sb}} y {{bb}}.",
+    narrator_break_end_level_with_ante: "El descanso terminó. Nivel {{n}}. Ciegas {{sb}} y {{bb}}, ante {{ante}}.",
+    narrator_winner: "¡Felicidades, {{name}}! Ganador del torneo.",
+    narrator_winner_with_prize: "¡Felicidades, {{name}}! Ganador del torneo. Se lleva {{prize}}.",
+
     chips_title: "Desglose de fichas",
     chips_hint: "Calcula cuántas fichas físicas vas a necesitar por valor y color para este torneo.",
     chips_expected_players: "Jugadores esperados",
@@ -529,6 +540,17 @@ const dictionaries = {
     settings_dealer_addon_hint: "Optional, low-cost extra payment a player makes when registering (before their first hand) in exchange for extra chips. It is a tip for the dealers: not part of the prize pool or the organizer fee, and independent of the Add-on Break.",
     settings_dealer_addon_price: "Dealer add-on price",
     settings_dealer_addon_stack: "Chips granted per dealer add-on",
+
+    settings_narrator_enable: "Enable voice narrator",
+    settings_narrator_hint: "Uses the browser's built-in voice to announce level and blind changes, break start and end, and the tournament winner. Plays on the public display and on this admin panel. Does not narrate eliminations or the bubble. Requires browser speech-synthesis support.",
+
+    narrator_level: "Level {{n}}. Blinds {{sb}} and {{bb}}.",
+    narrator_level_with_ante: "Level {{n}}. Blinds {{sb}} and {{bb}}, ante {{ante}}.",
+    narrator_break_start: "Break time: {{label}}, {{minutes}} minutes.",
+    narrator_break_end_level: "Break is over. Level {{n}}. Blinds {{sb}} and {{bb}}.",
+    narrator_break_end_level_with_ante: "Break is over. Level {{n}}. Blinds {{sb}} and {{bb}}, ante {{ante}}.",
+    narrator_winner: "Congratulations, {{name}}! Tournament winner.",
+    narrator_winner_with_prize: "Congratulations, {{name}}! Tournament winner. Takes home {{prize}}.",
 
     chips_title: "Chip breakdown",
     chips_hint: "Work out how many physical chips you'll need, by value and color, for this tournament.",

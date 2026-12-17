@@ -1,0 +1,1 @@
+ALTER TABLE "tournaments" ADD COLUMN "narrator_enabled" boolean DEFAULT false NOT NULL;

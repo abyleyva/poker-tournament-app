@@ -91,6 +91,7 @@ export function serializeTournament(params: {
     currentLevelIndex: tournament.currentLevelIndex,
     themeColor: tournament.themeColor,
     screenLayout: tournament.screenLayout,
+    narratorEnabled: tournament.narratorEnabled,
     tournamentLogoUrl: tournament.logoUrl ?? null,
     appLogoUrl: appLogoUrl ?? null,
     remainingSeconds: remaining,
