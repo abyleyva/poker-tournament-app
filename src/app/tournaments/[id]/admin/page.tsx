@@ -4,7 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import { useTournamentPoll } from "@/lib/use-tournament-poll";
-import { formatClock, formatCurrency, isBubblePhase, secondsUntilNextBreak } from "@/lib/tournament-logic";
+import { formatClock, formatCurrency, formatDurationHuman, isBubblePhase, secondsUntilNextBreak } from "@/lib/tournament-logic";
 import { saveLocalTournament } from "@/lib/local-tournaments";
 import { TournamentTimeline } from "@/components/tournament-timeline";
 import { THEME_COLOR_IDS, THEME_COLORS, themeVars, type ThemeColorId } from "@/lib/theme";
@@ -809,6 +809,11 @@ function LevelsTab({ data, id, adminToken, setData }: any) {
     });
   }, [levels]);
 
+  const totalLevelMinutes = useMemo(
+    () => levels.reduce((sum, l) => sum + (typeof l.durationMinutes === "number" ? l.durationMinutes : 0), 0),
+    [levels]
+  );
+
   function updateLevel(key: string, patch: Partial<LevelRow>) {
     setLevels((prev) =>
       prev.map((l) => (l.key === key && (!locked || !l.existing) ? { ...l, ...patch } : l))
@@ -961,6 +966,9 @@ function LevelsTab({ data, id, adminToken, setData }: any) {
             </button>
           </div>
         </div>
+        <p className="mb-3 text-sm text-neutral-400">
+          {t("wizard_level_total_time", { time: formatDurationHuman(totalLevelMinutes, lang) })}
+        </p>
         {locked && <p className="mb-3 text-xs text-amber-400">{t("levels_locked_hint")}</p>}
         {linkDurations && (
           <p className="mb-3 text-xs text-accent-400">{t("wizard_level_link_duration_hint")}</p>
@@ -1127,6 +1135,9 @@ function LevelsTab({ data, id, adminToken, setData }: any) {
             );
           })}
         </div>
+        <p className="mt-3 text-sm text-neutral-400">
+          {t("wizard_level_total_time", { time: formatDurationHuman(totalLevelMinutes, lang) })}
+        </p>
       </div>
 
       {error && <p className="text-sm text-red-400">{error}</p>}

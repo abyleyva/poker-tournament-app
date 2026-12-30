@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useI18n } from "@/lib/i18n";
 import { saveLocalTournament } from "@/lib/local-tournaments";
+import { formatDurationHuman } from "@/lib/tournament-logic";
 import { canMoveBreak, canToggleAddOnBreak, moveBreak, setAddOnBreak } from "@/lib/level-order";
 
 type LevelRow = {
@@ -88,6 +89,11 @@ export default function NewTournamentPage() {
   const totalPrizePct = useMemo(
     () => prizes.reduce((sum, p) => sum + (typeof p.percentage === "number" ? p.percentage : 0), 0),
     [prizes]
+  );
+
+  const totalLevelMinutes = useMemo(
+    () => levels.reduce((sum, l) => sum + (typeof l.durationMinutes === "number" ? l.durationMinutes : 0), 0),
+    [levels]
   );
 
   // Consecutive level numbering that skips breaks entirely (a break never
@@ -464,7 +470,7 @@ export default function NewTournamentPage() {
         </section>
 
         <section className={sectionClass}>
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-1">
             <h2 className="text-lg font-semibold text-white">{t("wizard_section_levels")}</h2>
             <div className="flex flex-wrap gap-2">
               <button
@@ -488,6 +494,9 @@ export default function NewTournamentPage() {
               </button>
             </div>
           </div>
+          <p className="mb-3 text-sm text-neutral-400">
+            {t("wizard_level_total_time", { time: formatDurationHuman(totalLevelMinutes, lang) })}
+          </p>
           {linkDurations && (
             <p className="mb-3 text-xs text-emerald-400">{t("wizard_level_link_duration_hint")}</p>
           )}
@@ -631,6 +640,9 @@ export default function NewTournamentPage() {
               </div>
             ))}
           </div>
+          <p className="mt-3 text-sm text-neutral-400">
+            {t("wizard_level_total_time", { time: formatDurationHuman(totalLevelMinutes, lang) })}
+          </p>
         </section>
 
         <section className={sectionClass}>

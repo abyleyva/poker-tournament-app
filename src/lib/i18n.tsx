@@ -69,6 +69,7 @@ const dictionaries = {
     wizard_level_duplicate_last: "Duplicar el último nivel de ciegas",
     wizard_level_link_duration: "Editar duración en conjunto",
     wizard_level_link_duration_hint: "Cuando está activo, cambiar la duración de un nivel o descanso actualiza la de todos los demás. Cuando está apagado, cada uno se edita por separado.",
+    wizard_level_total_time: "Tiempo total configurado: {{time}}",
 
     wizard_section_prizes: "Premios",
     wizard_prizes_hint: "Define cuántos jugadores ganan premio y qué porcentaje de la bolsa recibe cada uno.",
@@ -386,6 +387,7 @@ const dictionaries = {
     wizard_level_duplicate_last: "Duplicate last blind level",
     wizard_level_link_duration: "Edit duration together",
     wizard_level_link_duration_hint: "When on, changing one level's or break's duration updates every other one to match. When off, each is edited independently.",
+    wizard_level_total_time: "Total configured time: {{time}}",
 
     wizard_section_prizes: "Prizes",
     wizard_prizes_hint: "Define how many players get paid and what percentage of the pool each one receives.",

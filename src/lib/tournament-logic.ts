@@ -216,6 +216,25 @@ export function formatDurationHMS(totalMinutes: number): string {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
+/**
+ * Formats a total duration given in minutes as a human-readable string with
+ * unit words, e.g. 95 -> "1 h 35 min" (es) / "1 hr 35 min" (en), 45 ->
+ * "45 min", 120 -> "2 h" (the minutes segment is dropped when it's exactly
+ * zero, instead of showing "2 h 0 min"). Used for the running total shown
+ * while configuring blind levels — distinct from formatDurationHMS's
+ * clock-style "H:MM:SS", which is used for the saved-tournament summary on
+ * the home page.
+ */
+export function formatDurationHuman(totalMinutes: number, lang: "es" | "en"): string {
+  const safe = Math.max(0, Math.round(totalMinutes));
+  const h = Math.floor(safe / 60);
+  const m = safe % 60;
+  const hourUnit = lang === "es" ? "h" : "hr";
+  if (h === 0) return `${m} min`;
+  if (m === 0) return `${h} ${hourUnit}`;
+  return `${h} ${hourUnit} ${m} min`;
+}
+
 export function formatCurrency(amount: number, currency: string, locale: string): string {
   try {
     return new Intl.NumberFormat(locale, {
